@@ -5,7 +5,8 @@
 | - | - | - |
 | Intelligence | Model | GPT-4.1 mini, temperature 0.2, 300 tokens |
 | Languages | English | Deepgram nova-3 |
-| Languages | Hindi | Sarvam speech to text and a Sarvam female voice |
+| Languages | Hindi | Sarvam saaras:v4 |
+| Languages | Voice, both languages | Sarvam Bulbul v3, Priya |
 | Languages | Switch | Requested or auto detected |
 | Languages | Keywords | Bajaj Finance, EMI, loan ID, LN |
 | Engine | Endpointing | 250 ms. Raise it if it cuts off the loan ID or date of birth |
@@ -15,6 +16,11 @@
 | Calling | Hours | 8 AM to 7 PM |
 | Calling | Noise cancellation | On |
 | Extractions | Fields | ptp_date, ptp_amount, call_outcome, transfer_reason |
+
+## Create the agent
+Fill BOLNA_API_KEY and HUMAN_PHONE in `.env`, then run `node scripts/create-agent.mjs --create`.
+It sets the prompt, 3 tools, transfer, both languages and the backup providers.
+Bolna documents only the transfer tool for its API, so open the Tools tab after creating and check all 3 loan tools. If one is missing, paste it from `build/bajaj/`.
 
 ## Known traps
 - Save the agent before each test.

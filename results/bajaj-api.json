@@ -1,114 +1,114 @@
 {
-  "ran_at": "2026-12-23T04:52:40.698Z",
+  "ran_at": "2026-12-23T05:00:16.313Z",
   "pass": 18,
   "total": 18,
   "rows": [
     {
       "case": "verify Sanjay",
       "status": 200,
-      "ms": 220,
+      "ms": 323,
       "result": "PASS"
     },
     {
       "case": "verify, digits only",
       "status": 200,
-      "ms": 68,
+      "ms": 54,
       "result": "PASS"
     },
     {
       "case": "verify Rekha, paid",
       "status": 200,
-      "ms": 73,
+      "ms": 79,
       "result": "PASS"
     },
     {
       "case": "verify Manoj, overdue",
       "status": 200,
-      "ms": 68,
+      "ms": 82,
       "result": "PASS"
     },
     {
       "case": "wrong date of birth",
       "status": 200,
-      "ms": 52,
+      "ms": 66,
       "result": "PASS"
     },
     {
       "case": "unknown loan",
       "status": 404,
-      "ms": 86,
+      "ms": 56,
       "result": "PASS"
     },
     {
       "case": "missing date of birth",
       "status": 422,
-      "ms": 68,
+      "ms": 76,
       "result": "PASS"
     },
     {
       "case": "promise, full",
       "status": 200,
-      "ms": 69,
+      "ms": 70,
       "result": "PASS"
     },
     {
       "case": "promise, partial",
       "status": 200,
-      "ms": 68,
+      "ms": 57,
       "result": "PASS"
     },
     {
       "case": "promise, New Year's Day",
       "status": 200,
-      "ms": 68,
+      "ms": 97,
       "result": "PASS"
     },
     {
       "case": "promise, last allowed day",
       "status": 200,
-      "ms": 69,
+      "ms": 59,
       "result": "PASS"
     },
     {
       "case": "promise, too far",
       "status": 409,
-      "ms": 68,
+      "ms": 53,
       "result": "PASS"
     },
     {
       "case": "promise, past date",
       "status": 422,
-      "ms": 50,
+      "ms": 55,
       "result": "PASS"
     },
     {
       "case": "promise, already paid",
       "status": 409,
-      "ms": 82,
+      "ms": 64,
       "result": "PASS"
     },
     {
       "case": "link, full",
       "status": 200,
-      "ms": 69,
+      "ms": 50,
       "result": "PASS"
     },
     {
       "case": "link, overdue loan",
       "status": 200,
-      "ms": 68,
+      "ms": 55,
       "result": "PASS"
     },
     {
       "case": "link, already paid",
       "status": 409,
-      "ms": 75,
+      "ms": 55,
       "result": "PASS"
     },
     {
       "case": "no key",
       "status": 401,
-      "ms": 69,
+      "ms": 54,
       "result": "PASS"
     }
   ]
