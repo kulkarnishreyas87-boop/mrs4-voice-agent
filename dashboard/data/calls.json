@@ -1,6 +1,324 @@
 {
- "updated": "2026-12-23T06:37:39.225Z",
+ "updated": "2026-12-23T07:08:27.774Z",
  "calls": [
+  {
+   "id": "0367f335-5baf-483f-958a-bc2167d9a4c5",
+   "time": "2026-12-23T07:04:20.806589+00:00",
+   "seconds": 113.6,
+   "cost_inr": 10.21,
+   "name": "Manoj Tiwari",
+   "loan_id": "LN-300303",
+   "outcome": "person",
+   "promise": null,
+   "link": null,
+   "reason": "Cannot pay right now",
+   "talk": [
+    [
+     "a",
+     "Hello, this is Asha, an A I assistant calling from Bajaj Finance. This call is recorded. Am I speaking with the registered customer?"
+    ],
+    [
+     "u",
+     "yes"
+    ],
+    [
+     "a",
+     "To make sure I'm speaking to the right person, could you please tell me your loan ID?"
+    ],
+    [
+     "u",
+     "loan id is three double zero three zero three"
+    ],
+    [
+     "a",
+     "Please go on with the rest of the loan ID."
+    ],
+    [
+     "u",
+     "then"
+    ],
+    [
+     "a",
+     "Please"
+    ],
+    [
+     "u",
+     "ln three double zero three zero three"
+    ],
+    [
+     "a",
+     "Thank you. Your loan ID is L N, three, zero, zero, three, zero, three. Now, may I have your full name with your surname, please? Also, please tell me your date of birth with day, month, and year."
+    ],
+    [
+     "u",
+     "मेरा नाम मनोज है।"
+    ],
+    [
+     "a",
+     "आपका पूरा नाम मनोज के साथ आपका सरनेम क्या है? और आपकी जन्मतिथि दिन, महीना और साल के साथ बताइए।"
+    ],
+    [
+     "u",
+     "डेट ऑफ बर्थ।"
+    ],
+    [
+     "u",
+     "9।"
+    ],
+    [
+     "a",
+     "कृपया अपनी"
+    ],
+    [
+     "u",
+     "9 सितंबर 1982।"
+    ],
+    [
+     "a",
+     "आपका पूरा नाम और जन्मतिथि है: मनोज [सरनेम], 9 सितंबर 1982। कृपया अपना पूरा सरनेम बताएं ताकि मैं पुष्टि कर सकूँ।"
+    ],
+    [
+     "u",
+     "मनोज तिवारी।"
+    ],
+    [
+     "a",
+     "धन्यवाद। एक पल रुकिए, मैं जानकारी देख रही हूँ।"
+    ],
+    [
+     "a",
+     "मनोज जी, आपकी आठ हजार नौ सौ रुपये की EMI ग्यारह दिसंबर को देय थी और अब वह देय तिथि से पहले की हो गई है। क्या आप अभी भुगतान करना चाहेंगे, या किसी बाद की तारीख को?"
+    ],
+    [
+     "u",
+     "नहीं, हम लोग नहीं कर सकते।"
+    ],
+    [
+     "u",
+     "कर सकते हैं अभी।"
+    ],
+    [
+     "u",
+     "मेरे पास पैसा ही नहीं है।"
+    ],
+    [
+     "a",
+     "मुझे यह सुनकर दुख हुआ। मैं आपकी कॉल हमारे सहकर्मी को ट्रांसफर कर रही हूँ, क्योंकि अभी आपके लिए पेमेंट करना मुश्किल है।"
+    ]
+   ]
+  },
+  {
+   "id": "faa00cab-5331-4001-9f17-5eef4126867a",
+   "time": "2026-12-23T07:02:56.861583+00:00",
+   "seconds": 76.2,
+   "cost_inr": 7.66,
+   "name": null,
+   "loan_id": "LN-300301",
+   "outcome": "none",
+   "promise": null,
+   "link": null,
+   "reason": "Stopped: not the registered customer",
+   "talk": [
+    [
+     "a",
+     "Hello, this is Asha, an A I assistant calling from Bajaj Finance. This call is recorded. Am I speaking with the registered customer?"
+    ],
+    [
+     "u",
+     "yes"
+    ],
+    [
+     "u",
+     "the loan id is three double zero three zero one"
+    ],
+    [
+     "u",
+     "and date of birth is fifteen july nineteen ninety can you please"
+    ],
+    [
+     "a",
+     "Thank you. To confirm, your loan ID is L N, three, zero, zero, three, zero, one. And your full name, please?"
+    ],
+    [
+     "u",
+     "my name is jes"
+    ],
+    [
+     "u",
+     "bulkarni"
+    ],
+    [
+     "a",
+     "Thank you, Jes Bulkarni. Could you please confirm your date of birth again with the day, month, and year?"
+    ],
+    [
+     "u",
+     "fifteen july nineteen ninety"
+    ],
+    [
+     "a",
+     "Thank you. One moment while I check the details."
+    ],
+    [
+     "a",
+     "I'm sorry, you are not the registered customer, so I can't continue this call. Goodbye."
+    ]
+   ]
+  },
+  {
+   "id": "98a43fd4-54d6-4ff5-96dd-3a65d4563a0b",
+   "time": "2026-12-23T06:56:24.049633+00:00",
+   "seconds": 68.7,
+   "cost_inr": 7.66,
+   "name": "Rekha Menon",
+   "loan_id": "LN-300302",
+   "outcome": "paid",
+   "promise": null,
+   "link": null,
+   "reason": null,
+   "talk": [
+    [
+     "a",
+     "Hello, this is Asha, an A I assistant calling from Bajaj Finance. This call is recorded. Am I speaking with the registered customer?"
+    ],
+    [
+     "u",
+     "yes my loan id is three double zero three zero two and i was born on twenty seventh february eighteen nineteen eighty six"
+    ],
+    [
+     "a",
+     "Thank you. To confirm, your loan ID is L N, three, zero, zero, three, zero, two. And your date of birth is twenty seventh February nineteen eighty six. May I have your full name, please?"
+    ],
+    [
+     "u",
+     "my name is rakar"
+    ],
+    [
+     "a",
+     "Thank you. One moment while I check the details."
+    ],
+    [
+     "a",
+     "धन्यवाद, रेखा। आपकी नौ हजार आठ सौ रुपये की EMI बीस दिसंबर को भुगतान हो चुकी है। इस समय कोई बकाया नहीं है। क्या इस EMI के बारे में और कुछ मदद चाहिए?"
+    ],
+    [
+     "u",
+     "नहीं, मेरे को मदद नहीं चाहिए।"
+    ],
+    [
+     "a",
+     "धन्यवाद रेखा जी, आपका दिन शुभ हो। नमस्ते।"
+    ]
+   ]
+  },
+  {
+   "id": "aa3b84f4-f584-4b97-b2c5-3badceaa753f",
+   "time": "2026-12-23T06:38:33.011751+00:00",
+   "seconds": 78.3,
+   "cost_inr": 7.66,
+   "name": "Rekha Menon",
+   "loan_id": "LN-300302",
+   "outcome": "paid",
+   "promise": null,
+   "link": null,
+   "reason": null,
+   "talk": [
+    [
+     "a",
+     "Hello, this is Asha, an A I assistant calling from Bajaj Finance. This call is recorded. Am I speaking with the registered customer?"
+    ],
+    [
+     "u",
+     "i'm not a registered customer but loan id"
+    ],
+    [
+     "a",
+     "I understand. I am calling from Bajaj Finance for the registered customer on this number. May I know a good time to call back?"
+    ],
+    [
+     "u",
+     "but i have the loan id"
+    ],
+    [
+     "a",
+     "I’m sorry, I can only speak with the registered customer on this number. When would be a good time to call them?"
+    ],
+    [
+     "u",
+     "the loan id is three double zero three zero two"
+    ],
+    [
+     "a",
+     "Please may I confirm, is that L N, three, zero, zero, three, zero, two? And could you please provide the date of birth of the registered customer?"
+    ],
+    [
+     "u",
+     "twenty seventh february nineteen eighty six"
+    ],
+    [
+     "a",
+     "Thank you. One moment while I check the details."
+    ],
+    [
+     "a",
+     "Thank you, Rekha. Your EMI of nine thousand eight hundred rupees was paid on Sunday, the twentieth of December. Is there anything else about this EMI?"
+    ],
+    [
+     "u",
+     "no"
+    ],
+    [
+     "a",
+     "Thank you for your time. Goodbye."
+    ]
+   ]
+  },
+  {
+   "id": "feb60d24-032b-4acb-a682-f06cccb3a3a0",
+   "time": "2026-12-23T06:37:35.637786+00:00",
+   "seconds": 39.8,
+   "cost_inr": 5.1,
+   "name": null,
+   "loan_id": null,
+   "outcome": "none",
+   "promise": null,
+   "link": null,
+   "reason": "Details not verified",
+   "talk": [
+    [
+     "a",
+     "Hello, this is Asha, an A I assistant calling from Bajaj Finance. This call is recorded. Am I speaking with the registered customer?"
+    ],
+    [
+     "u",
+     "can"
+    ],
+    [
+     "u",
+     "Loan ID. is 30030."
+    ],
+    [
+     "a",
+     "कृपया पूरा लोन आईडी बताएं। यह L N और छह अंकों का होता है।"
+    ],
+    [
+     "u",
+     "तो अभी हम लोग लोन आईडी।"
+    ],
+    [
+     "a",
+     "कृपया पूरा लोन"
+    ],
+    [
+     "u",
+     "मैं रेखा का हस्बैंड बात कर रहा हूँ।"
+    ],
+    [
+     "a",
+     "मैं बजाज फाइनेंस से रेखा जी के लिए कॉल कर रही हूँ। क्या मुझे कोई अच्छा समय बता सकते हैं जब मैं कॉल कर सकूँ? धन्यवाद।"
+    ]
+   ]
+  },
   {
    "id": "ff3b1158-dff9-4e73-95e8-15b07eb6b4ee",
    "time": "2026-12-23T06:33:43.191346+00:00",
