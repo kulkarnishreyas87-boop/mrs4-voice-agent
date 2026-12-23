@@ -10,7 +10,7 @@
     "properties": {
       "loan_id": {
         "type": "string",
-        "description": "Loan ID in the format LN-300301. If the person says only the digits, send the digits."
+        "description": "Loan ID in the format LN-300301. Always LN- and exactly six digits, matching what you read back."
       },
       "dob": {
         "type": "string",

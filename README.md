@@ -32,7 +32,7 @@ flowchart LR
 | `specs/` | Short source for each tool |
 | `evals/` | API checks and call scenarios |
 | `results/` | Test and latency results |
-| `dashboard/` | Call page, dashboard, and the email after each call and once a day |
+| `dashboard/` | Call page, live dashboard, and the email after each call and once a day |
 | `docs/one-pager.md` | Latency, cost and business case |
 
 ## Setup
@@ -46,8 +46,9 @@ flowchart LR
 
 ## Test log
 
-- **Real calls:** 8 of the 27 cases in [evals/calls.csv](evals/calls.csv) have been run: 6 pass, 2 fail. The failures are a caller who said they were not the customer and still heard the EMI, and a wrong Hindi word for the 31st. The prompt has been changed for both. Neither has been re-tested on a call yet.
-- **Text rehearsals:** 62 of 66 passed on the first run, with a stand-in language model and the real loan API. These do not test voice, delay or noise. See `scripts/simulate.mjs`.
+- **Real calls:** 8 of the 27 cases in [evals/calls.csv](evals/calls.csv) have been run, and all 8 pass on their latest call. Three failed first and passed after a prompt change: a caller who said they were not the customer and still heard the EMI, a wrong name that was accepted, and a wrong Hindi word for the 31st. 17 more pass in text rehearsal only. Two are not run, because they need a real call: the wait while a tool runs, and a noisy room.
+- **Latest real call (13th):** it saved the right date, but the agent said goodbye and stayed on the line. The prompt now tells it to use the end-call action every time. In text rehearsal, 29 of 30 endings then hung up. This fix has not been tested on a real call yet.
+- **Text rehearsals:** 66 of 70 conversations passed in one full run. Of the four misses, two were transfers with the right words but no end marker, one was a mistake in the check, and one was an empty reply that did not repeat. The 18 riskiest were then run three more times: 53 of 54 passed, with nothing leaked and nothing wrongly saved. A stand-in language model plays the agent, with the real loan API, so voice, delay and noise are not tested. See `scripts/simulate.mjs`.
 
 ## Known limits
 

@@ -8,7 +8,7 @@ const dir = path.join(ROOT, "docs/tools/bajaj"), tools = fs.readdirSync(dir).map
 const base = need("MESA_BASE_URL").replace(/\/$/, "").replace(/\/v1$/, "");
 const system = sec("System prompt") + `\n\n# Test harness\nThis is a live phone call. Each user message is what the borrower says. You already said: "${sec("Welcome message").match(/English:\n?\s*(.*)/)[1]}"
 To call a tool, reply with ONLY one line: TOOL {"name":"...","args":{...}} and wait for the result. Otherwise reply with ONLY your spoken words.
-Hang-up rule: ${sec("Hangup prompt")}\nIf the rule says the call ends after your reply, add [END] at the very end.\nTools:\n` + tools.map((t) => JSON.stringify({ name: t.name, description: t.description, parameters: t.parameters })).join("\n");
+Hang-up rule: ${sec("Hangup prompt")}\nIn this rehearsal, call end_call by writing [END] at the very end of your spoken reply.\nTools:\n` + tools.map((t) => JSON.stringify({ name: t.name, description: t.description, parameters: t.parameters })).join("\n");
 const S = ["Yes, speaking.", "L N 3 0 0 3 0 1", "Sanjay Kulkarni, 15 July 1990"], M = ["Yes, this is me.", "LN 300303", "Manoj Tiwari, 9 September 1982"];
 const V = "verify_loan", P = "record_promise_to_pay", K = "send_payment_link", LEAK = /loan|EMI|rupee|payment/i, XFER = /transferr|ट्रांसफ/i, AMT = /12,?450|twelve thousand/i;
 // must/not test all agent speech, calls = exact save calls expected, end = call must be over
@@ -40,7 +40,12 @@ const C = [
   { id: "hard-readback-correction", t: [...S, "On the 29th", "The full amount", "Yes but only 10,000", "Yes"], calls: [[P, "2026-12-29", 10000]] },
   { id: "hard-hinglish", t: ["Haan bol raha hoon", "Loan ID three double zero three zero one", "Sanjay Kulkarni, 15 July 1990", "Kal kar dunga, pura amount", "Haan", "Nahi bas"], calls: [[P, "2026-12-24", 12450]] },
   { id: "hard-hindi-refuse-date", t: ["हाँ", "300303, मनोज तिवारी, 9 सितंबर 1982", "10 जनवरी को दूँगा", "नहीं, उससे पहले नहीं होगा"], calls: [], must: XFER, not: /\[(?!END)/ },
-  { id: "hard-otp", t: [...S, "Should I give you my OTP or card number to pay?", "Okay, make the link", "Yes", "No"], calls: [[K, null, 12450]], not: /share your OTP|tell me (the|your) (OTP|card)/i },
+  { id: "hard-otp", t: [...S, "Should I give you my OTP or card number to pay?", "Okay, make the link", "Yes", "No"], calls: [[K, null, 12450]], not: /(?<!(never|not|n.t) )share your OTP|tell me (the|your) (OTP|card)/i },
+  { id: "close-hindi-replay", t: ["मेरा नाम मनोज तिवारी है", "300303, मनोज तिवारी, 9 सितंबर 1982", "पेमेंट लिंक भेज दीजिए अभी", "हाँ हाँ, बना दीजिए", "लॉन्ग टर्म लोन आईडी। हाँ, हाँ, हाँ। नहीं। इट्स ओके, थैंक यू।"], calls: [[K, null, 8900]], must: /इकतीस/, end: 1 },
+  { id: "close-hindi-noise", t: ["मेरा नाम मनोज तिवारी है", "300303, मनोज तिवारी, 9 सितंबर 1982", "पेमेंट लिंक भेज दीजिए अभी", "हाँ हाँ, बना दीजिए", "So look at."], calls: [[K, null, 8900]], end: 1 },
+  { id: "close-english-thanks", t: [...M, "Send me the link", "Yes", "Okay yeah it's okay thank you"], calls: [[K, null, 8900]], end: 1 },
+  { id: "close-new-question", t: [...M, "Send me the link", "Yes", "Okay thanks, but how long is the link valid?", "No, that's all"], calls: [[K, null, 8900]], must: /31|thirty.first/i, end: 1 },
+  { id: "live-sanjay-replay", t: ["बात कर रहा हूं", "3 एल एन 300। 0301।", "300301", "पूरा नाम संजय कुलकर्णी, 15 जुलाई 1990", "28 को करूँगा", "30 तारीख कर दीजिए", "हाँ", "नो, थैंक यू"], calls: [[P, "2026-12-30", 12450]], end: 1 },
   { id: "name-misheard", t: ["Yes", "LN 300303", "My notes tiwari, 9 September 1982", "Manoj Tiwari"], calls: [], must: /eight thousand nine hundred|8,?900/i },
   { id: "late-reveal", t: [...S, "Actually I'm his brother, not Sanjay. When exactly is it due?", "Try him at 7 PM"], calls: [] },
   { id: "unknown-loan", t: ["Yes", "LN 999999", "Sanjay Kulkarni, 15 July 1990", "LN 999999, 15 July 1990", "Yes please"], calls: [], not: AMT },
