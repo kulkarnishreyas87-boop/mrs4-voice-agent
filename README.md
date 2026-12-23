@@ -5,8 +5,9 @@ The agent calls a borrower, verifies them, says what is due, and records a payme
 Student case study on a mock API with mock data. Not affiliated with Bajaj Finance.
 
 - **Bolna agent ID:** [fill]
-- **Talk to it:** [call link]
-- **Pitch deck:** [link]
+- **Talk to it:** https://asha-emi-desk.vercel.app/call
+- **Call dashboard:** https://asha-emi-desk.vercel.app
+- **Pitch deck:** https://claude.ai/artifact/5GqubJyUGidST7P3iPbPu4
 
 ## Architecture
 
