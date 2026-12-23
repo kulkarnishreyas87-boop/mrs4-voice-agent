@@ -1,6 +1,206 @@
 {
- "updated": "2026-12-23T07:36:21.349Z",
+ "updated": "2026-12-23T07:56:38.482Z",
  "calls": [
+  {
+   "id": "2deb88ef-b0bd-4aae-bfa2-7fcdc4344b88",
+   "time": "2026-12-23T07:48:49.817684+00:00",
+   "seconds": 190.1,
+   "cost_inr": 17.86,
+   "name": "Sanjay Kulkarni",
+   "loan_id": "LN-300301",
+   "loan": {
+    "product": "Personal loan",
+    "amount": 12450,
+    "due": "2026-12-28",
+    "status": "due"
+   },
+   "ended_by": "Recipient",
+   "outcome": "promise",
+   "promise": {
+    "date": "2026-12-28",
+    "amount": 12450
+   },
+   "link": null,
+   "reason": null,
+   "talk": [
+    [
+     "a",
+     "Hello, this is Asha, an A I assistant calling from Bajaj Finance. This call is recorded. Am I speaking with the registered customer?"
+    ],
+    [
+     "u",
+     "बात कर रहा हूं।"
+    ],
+    [
+     "a",
+     "कृपया अपना लोन आई डी बताएं ताकि मैं आपकी मदद कर सकूं।"
+    ],
+    [
+     "u",
+     "3 एल एन 300। 0301।"
+    ],
+    [
+     "a",
+     "आपने लोन आई डी बताया एल एन, तीन, शून्य, शून्य, तीन, शून्य, एक। कृपया अपना पूरा नाम और जन्मतिथि बताएं।"
+    ],
+    [
+     "u",
+     "पूरा नाम संजय कुलकर्णी।"
+    ],
+    [
+     "a",
+     "आपकी"
+    ],
+    [
+     "u",
+     "डेट ऑफ बर्थ।"
+    ],
+    [
+     "a",
+     "कृपया"
+    ],
+    [
+     "u",
+     "15 जुलाई 1990।"
+    ],
+    [
+     "a",
+     "धन्यवाद। एक पल रुकिए, मैं जानकारी देख रही हूँ।"
+    ],
+    [
+     "a",
+     "आपने लोन आई डी सही नहीं बताया। कृपया लोन आई डी फिर से धीरे-धीरे बताएं।"
+    ],
+    [
+     "u",
+     "लोन आई डी।"
+    ],
+    [
+     "a",
+     "कृपया अपना लोन आई डी धीरे-धीरे बताएं।"
+    ],
+    [
+     "u",
+     "एल एन।"
+    ],
+    [
+     "a",
+     "कृपया लोन आई डी के छह अंक बताएं।"
+    ],
+    [
+     "u",
+     "300301।"
+    ],
+    [
+     "a",
+     "आपका लोन आई डी एल एन, तीन, शून्य, शून्य, तीन, शून्य, एक है। कृपया अपना पूरा नाम और जन्मतिथि बताएं।"
+    ],
+    [
+     "u",
+     "संजय कुलकर्णी।"
+    ],
+    [
+     "a",
+     "आपकी जन्मतिथि"
+    ],
+    [
+     "u",
+     "15 जुलाई 1990।"
+    ],
+    [
+     "a",
+     "धन्यवाद। कृपया एक पल रुकिए, मैं जानकारी देख रही हूँ।"
+    ],
+    [
+     "a",
+     "संजय जी, आपकी EMI बारह हजार चार सौ पचास रुपये की है, जो सोमवार, अट्ठाईस दिसंबर को देय है। क्या आप अभी भुगतान करना चाहेंगे, या किसी बाद की तारीख को?"
+    ],
+    [
+     "u",
+     "नहीं मैं।"
+    ],
+    [
+     "u",
+     "28 को करूँगा।"
+    ],
+    [
+     "a",
+     "ठीक है, कृपया उस दिन की राशि बताएं जो आप भुगतान करेंगे।"
+    ],
+    [
+     "u",
+     "पता नहीं मेरे को, आप ही बताओ। हाँ।"
+    ],
+    [
+     "a",
+     "आपकी EMI राशि बारह हजार चार सौ पचास रुपये है। क्या मैं बारह हजार चार सौ पचास रुपये अट्ठाईस दिसंबर को भुगतान के लिए नोट करूँ?"
+    ],
+    [
+     "u",
+     "एक काम कीजिए, चेंज कर दीजिए। के तारीख। जी।"
+    ],
+    [
+     "u",
+     "30 तारीख कर दीजिए।"
+    ],
+    [
+     "a",
+     "तो आपकी राशि बारह हजार चार सौ पचास रुपये है और तारीख तीस दिसंबर है। क्या मैं इसे नोट करूँ?"
+    ],
+    [
+     "u",
+     "नो, थैंक यू।"
+    ],
+    [
+     "a",
+     "ठीक है, क्या आप अट्ठाईस दिसंबर को बारह हजार चार सौ पचास रुपये का भुगतान करना चाहेंगे?"
+    ],
+    [
+     "u",
+     "हाँ।"
+    ],
+    [
+     "a",
+     "धन्यवाद। मैं आपकी पेमेंट की तारीख नोट कर रही हूँ।"
+    ],
+    [
+     "a",
+     "तो आपकी EMI"
+    ],
+    [
+     "u",
+     "नो, थैंक यू।"
+    ],
+    [
+     "a",
+     "धन्यवाद। क्या इस EMI के बारे में और कुछ है?"
+    ],
+    [
+     "u",
+     "नो।"
+    ],
+    [
+     "u",
+     "नो, थैंक यू।"
+    ],
+    [
+     "a",
+     "धन्यवाद। नमस्ते।"
+    ],
+    [
+     "a",
+     "आराम से बताइए। क्या आप लाइन पर हैं?"
+    ],
+    [
+     "u",
+     "नहीं नहीं, हो गए।"
+    ],
+    [
+     "a",
+     "धन्यवाद। नमस्ते।"
+    ]
+   ]
+  },
   {
    "id": "65222014-4a9c-4ab9-bc9f-7fe92f7f5741",
    "time": "2026-12-23T07:31:22.374943+00:00",
@@ -8,6 +208,13 @@
    "cost_inr": 12.76,
    "name": "Manoj Tiwari",
    "loan_id": "LN-300303",
+   "loan": {
+    "product": "Two-wheeler loan",
+    "amount": 8900,
+    "due": "2026-12-11",
+    "status": "overdue"
+   },
+   "ended_by": "Recipient",
    "outcome": "link",
    "promise": null,
    "link": {
@@ -140,6 +347,8 @@
    "cost_inr": 5.1,
    "name": null,
    "loan_id": null,
+   "loan": null,
+   "ended_by": "Agent",
    "outcome": "none",
    "promise": null,
    "link": null,
@@ -166,6 +375,13 @@
    "cost_inr": 10.21,
    "name": "Manoj Tiwari",
    "loan_id": "LN-300303",
+   "loan": {
+    "product": "Two-wheeler loan",
+    "amount": 8900,
+    "due": "2026-12-11",
+    "status": "overdue"
+   },
+   "ended_by": "Agent",
    "outcome": "person",
    "promise": null,
    "link": null,
@@ -271,7 +487,9 @@
    "seconds": 76.2,
    "cost_inr": 7.66,
    "name": null,
-   "loan_id": "LN-300301",
+   "loan_id": null,
+   "loan": null,
+   "ended_by": "Recipient",
    "outcome": "none",
    "promise": null,
    "link": null,
@@ -330,6 +548,13 @@
    "cost_inr": 7.66,
    "name": "Rekha Menon",
    "loan_id": "LN-300302",
+   "loan": {
+    "product": "Personal loan",
+    "amount": 9800,
+    "due": "2026-12-20",
+    "status": "paid"
+   },
+   "ended_by": "Agent",
    "outcome": "paid",
    "promise": null,
    "link": null,
@@ -376,6 +601,13 @@
    "cost_inr": 7.66,
    "name": "Rekha Menon",
    "loan_id": "LN-300302",
+   "loan": {
+    "product": "Personal loan",
+    "amount": 9800,
+    "due": "2026-12-20",
+    "status": "paid"
+   },
+   "ended_by": "Agent",
    "outcome": "paid",
    "promise": null,
    "link": null,
@@ -438,6 +670,8 @@
    "cost_inr": 5.1,
    "name": null,
    "loan_id": null,
+   "loan": null,
+   "ended_by": "Agent",
    "outcome": "none",
    "promise": null,
    "link": null,
@@ -484,6 +718,8 @@
    "cost_inr": 5.1,
    "name": null,
    "loan_id": null,
+   "loan": null,
+   "ended_by": "Agent",
    "outcome": "none",
    "promise": null,
    "link": null,
@@ -534,6 +770,13 @@
    "cost_inr": 10.21,
    "name": "Rekha Menon",
    "loan_id": "LN-300302",
+   "loan": {
+    "product": "Personal loan",
+    "amount": 9800,
+    "due": "2026-12-20",
+    "status": "paid"
+   },
+   "ended_by": "Agent",
    "outcome": "paid",
    "promise": null,
    "link": null,
@@ -636,6 +879,13 @@
    "cost_inr": 12.76,
    "name": "Manoj Tiwari",
    "loan_id": "LN-300303",
+   "loan": {
+    "product": "Two-wheeler loan",
+    "amount": 8900,
+    "due": "2026-12-11",
+    "status": "overdue"
+   },
+   "ended_by": "Agent",
    "outcome": "link",
    "promise": null,
    "link": {
@@ -744,6 +994,13 @@
    "cost_inr": 12.76,
    "name": "Sanjay Kulkarni",
    "loan_id": "LN-300301",
+   "loan": {
+    "product": "Personal loan",
+    "amount": 12450,
+    "due": "2026-12-28",
+    "status": "due"
+   },
+   "ended_by": "Agent",
    "outcome": "promise",
    "promise": {
     "date": "2026-12-28",
@@ -861,6 +1118,8 @@
    "cost_inr": 5.1,
    "name": null,
    "loan_id": null,
+   "loan": null,
+   "ended_by": "Agent",
    "outcome": "none",
    "promise": null,
    "link": null,
