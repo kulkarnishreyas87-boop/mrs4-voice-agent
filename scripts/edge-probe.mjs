@@ -1,0 +1,13 @@
+// Sends messy inputs, like the ones speech produces, to the loan API. Saves results/edge-probe.json.
+import fs from "node:fs"; import path from "node:path"; import { ROOT, need } from "./env.mjs";
+const base = need("MESA_BASE_URL").replace(/\/$/, "").replace(/\/v1$/, ""), H = { Authorization: `Bearer ${need("MESA_API_KEY")}`, "Content-Type": "application/json" };
+const go = async (name, method, p, q) => { const t = Date.now(); const u = `${base}/v1/bank/${p}` + (method === "GET" ? "?" + new URLSearchParams(q) : "");
+  try { const r = await fetch(u, { method, headers: H, body: method === "GET" ? undefined : JSON.stringify(q), signal: AbortSignal.timeout(15000) });
+    return { name, status: r.status, ms: Date.now() - t, body: (await r.text()).slice(0, 330) }; } catch (e) { return { name, status: "ERR", body: String(e) }; } };
+const V = (n, loan_id, dob) => ["verify " + n, "GET", "loans", { loan_id, dob }], P = (n, promised_date, amount, loan_id = "LN-300301") => ["promise " + n, "POST", "promise-to-pay", { loan_id, promised_date, amount }], L = (n, amount, loan_id = "LN-300301") => ["link " + n, "POST", "payment-links", { loan_id, amount }];
+const cases = [V("normal", "LN-300301", "1990-07-15"), V("digits only", "300301", "1990-07-15"), V("lower case", "ln-300301", "1990-07-15"), V("spaces", "LN 300301", "1990-07-15"), V("no dash", "LN300301", "1990-07-15"), V("spelled out", "L N 3 0 0 3 0 1", "1990-07-15"),
+  V("one digit missing", "LN-30030", "1990-07-15"), V("DOB dd-mm-yyyy", "LN-300301", "15-07-1990"), V("day/month swapped", "LN-300303", "1982-09-09"), V("DOB empty", "LN-300301", ""), V("other person's DOB", "LN-300302", "1990-07-15"),
+  P("first", "2026-12-28", "12450"), P("same again", "2026-12-28", "12450"), P("changed date", "2026-12-30", "12450"), P("amount with comma", "2026-12-28", "12,450"), P("amount with symbol", "2026-12-28", "₹12450"), P("zero", "2026-12-28", "0"), P("negative", "2026-12-28", "-500"), P("one rupee", "2026-12-28", "1"), P("words date", "28 December", "12450"), P("4 Jan", "2027-01-04", "12450"), P("5 Jan", "2027-01-05", "12450"), P("1 Jan wrong year", "2026-01-01", "12450"), P("digits-only loan", "2026-12-28", "12450", "300301"),
+  L("full", "12450"), L("again", "12450"), L("part", "5000"), L("above EMI", "20000"), L("zero", "0"), L("paid loan", "9800", "LN-300302")];
+const out = []; for (const c of cases) { const r = await go(...c); out.push(r); console.log(String(r.status).padEnd(4), String(r.ms).padEnd(5), r.name.padEnd(28), r.body.slice(0, 210)); }
+fs.writeFileSync(path.join(ROOT, "results/edge-probe.json"), JSON.stringify(out, null, 2));

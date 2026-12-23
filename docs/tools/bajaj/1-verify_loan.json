@@ -14,7 +14,7 @@
       },
       "dob": {
         "type": "string",
-        "description": "Borrower's date of birth in YYYY-MM-DD format, for example 1990-07-15."
+        "description": "Borrower's date of birth in YYYY-MM-DD format, for example 1990-07-15. Never guess a missing year, day or month."
       }
     },
     "required": [

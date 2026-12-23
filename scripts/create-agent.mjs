@@ -1,6 +1,7 @@
 // Builds the full Bolna agent from docs/prompt.md and specs/bajaj.json.
 //   node scripts/create-agent.mjs                 write build/agent.json only (no network)
 //   node scripts/create-agent.mjs --create        create the agent, needs BOLNA_API_KEY in .env
+//   node scripts/create-agent.mjs --update        push changes to the agent in BOLNA_AGENT_ID
 // Transfer to a human is spoken: the agent says why it is transferring, then the hangup prompt ends the call.
 import fs from "node:fs";
 import path from "node:path";
@@ -68,9 +69,10 @@ const body = {
         },
       },
       task_config: {
-        hangup_after_silence: 10, hangup_after_LLMCall: true, call_cancellation_prompt: section("Hangup prompt"),
+        hangup_after_silence: 30, hangup_after_LLMCall: true, call_cancellation_prompt: section("Hangup prompt"),
         number_of_words_for_interruption: 2, call_terminate: 300, noise_cancellation_level: 85,
-        trigger_user_online_message_after: 6,
+        trigger_user_online_message_after: 10,
+        check_user_online_message: { en: "Take your time. Are you still there?", hi: "आराम से बताइए। क्या आप लाइन पर हैं?" },
       },
     }],
   },
@@ -81,13 +83,14 @@ fs.mkdirSync(path.join(ROOT, "build"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "build/agent.json"), JSON.stringify(body, null, 2));
 console.log(`build/agent.json written: ${tools.length} tools, prompt ${system.split(/\s+/).length} words`);
 
-if (process.argv.includes("--create")) {
-  const res = await fetch("https://api.bolna.ai/v2/agent", {
-    method: "POST",
+const update = process.argv.includes("--update");
+if (update || process.argv.includes("--create")) {
+  const res = await fetch("https://api.bolna.ai/v2/agent" + (update ? "/" + need("BOLNA_AGENT_ID") : ""), {
+    method: update ? "PUT" : "POST",
     headers: { Authorization: `Bearer ${need("BOLNA_API_KEY")}`, "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
   console.log(res.status, await res.text());
   if (!res.ok) process.exit(1);
-  console.log("Put agent_id in .env as BOLNA_AGENT_ID, then check all tools in the dashboard.");
+  if (!update) console.log("Put agent_id in .env as BOLNA_AGENT_ID, then check all tools in the dashboard.");
 }

@@ -14,7 +14,7 @@
       },
       "amount": {
         "type": "string",
-        "description": "Amount in rupees for the link, digits only, for example 12450."
+        "description": "Amount in rupees for the link, digits only, for example 12450. More than zero and never more than the EMI."
       }
     },
     "required": [

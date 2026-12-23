@@ -18,7 +18,7 @@
       },
       "amount": {
         "type": "string",
-        "description": "Amount in rupees the borrower will pay, digits only, for example 12450."
+        "description": "Amount in rupees the borrower will pay, digits only, for example 12450. More than zero and never more than the EMI."
       }
     },
     "required": [

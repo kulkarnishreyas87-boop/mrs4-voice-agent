@@ -1,0 +1,182 @@
+[
+  {
+    "name": "verify normal",
+    "status": 200,
+    "ms": 301,
+    "body": "{\"verified\":true,\"loan_id\":\"LN-300301\",\"name\":\"Sanjay Kulkarni\",\"product\":\"Personal loan\",\"emi_amount_inr\":12450,\"due_date\":\"2026-12-28\",\"status\":\"due\",\"message\":\"Thank you, Sanjay. Your EMI of 12,450 rupees is due on Monday, 28 December.\"}"
+  },
+  {
+    "name": "verify digits only",
+    "status": 200,
+    "ms": 56,
+    "body": "{\"verified\":true,\"loan_id\":\"LN-300301\",\"name\":\"Sanjay Kulkarni\",\"product\":\"Personal loan\",\"emi_amount_inr\":12450,\"due_date\":\"2026-12-28\",\"status\":\"due\",\"message\":\"Thank you, Sanjay. Your EMI of 12,450 rupees is due on Monday, 28 December.\"}"
+  },
+  {
+    "name": "verify lower case",
+    "status": 200,
+    "ms": 53,
+    "body": "{\"verified\":true,\"loan_id\":\"LN-300301\",\"name\":\"Sanjay Kulkarni\",\"product\":\"Personal loan\",\"emi_amount_inr\":12450,\"due_date\":\"2026-12-28\",\"status\":\"due\",\"message\":\"Thank you, Sanjay. Your EMI of 12,450 rupees is due on Monday, 28 December.\"}"
+  },
+  {
+    "name": "verify spaces",
+    "status": 200,
+    "ms": 51,
+    "body": "{\"verified\":true,\"loan_id\":\"LN-300301\",\"name\":\"Sanjay Kulkarni\",\"product\":\"Personal loan\",\"emi_amount_inr\":12450,\"due_date\":\"2026-12-28\",\"status\":\"due\",\"message\":\"Thank you, Sanjay. Your EMI of 12,450 rupees is due on Monday, 28 December.\"}"
+  },
+  {
+    "name": "verify no dash",
+    "status": 200,
+    "ms": 48,
+    "body": "{\"verified\":true,\"loan_id\":\"LN-300301\",\"name\":\"Sanjay Kulkarni\",\"product\":\"Personal loan\",\"emi_amount_inr\":12450,\"due_date\":\"2026-12-28\",\"status\":\"due\",\"message\":\"Thank you, Sanjay. Your EMI of 12,450 rupees is due on Monday, 28 December.\"}"
+  },
+  {
+    "name": "verify spelled out",
+    "status": 200,
+    "ms": 55,
+    "body": "{\"verified\":true,\"loan_id\":\"LN-300301\",\"name\":\"Sanjay Kulkarni\",\"product\":\"Personal loan\",\"emi_amount_inr\":12450,\"due_date\":\"2026-12-28\",\"status\":\"due\",\"message\":\"Thank you, Sanjay. Your EMI of 12,450 rupees is due on Monday, 28 December.\"}"
+  },
+  {
+    "name": "verify one digit missing",
+    "status": 422,
+    "ms": 55,
+    "body": "{\"error\":\"BAD_REQUEST\",\"message\":\"The field 'loan_id' is not in the format LN-######.\",\"field\":\"loan_id\"}"
+  },
+  {
+    "name": "verify DOB dd-mm-yyyy",
+    "status": 422,
+    "ms": 48,
+    "body": "{\"error\":\"BAD_REQUEST\",\"message\":\"The field 'dob' is not a date in YYYY-MM-DD format, for example 2026-12-17.\",\"field\":\"dob\"}"
+  },
+  {
+    "name": "verify day/month swapped",
+    "status": 200,
+    "ms": 52,
+    "body": "{\"verified\":true,\"loan_id\":\"LN-300303\",\"name\":\"Manoj Tiwari\",\"product\":\"Two-wheeler loan\",\"emi_amount_inr\":8900,\"due_date\":\"2026-12-11\",\"status\":\"overdue\",\"message\":\"Thank you, Manoj. Your EMI of 8,900 rupees was due on Friday, 11 December and is now overdue.\"}"
+  },
+  {
+    "name": "verify DOB empty",
+    "status": 422,
+    "ms": 51,
+    "body": "{\"error\":\"BAD_REQUEST\",\"message\":\"The field 'dob' is missing.\",\"field\":\"dob\"}"
+  },
+  {
+    "name": "verify other person's DOB",
+    "status": 200,
+    "ms": 48,
+    "body": "{\"verified\":false,\"loan_id\":\"LN-300302\",\"message\":\"The details do not match our record. I can only discuss this loan with the borrower.\"}"
+  },
+  {
+    "name": "promise first",
+    "status": 200,
+    "ms": 51,
+    "body": "{\"recorded\":true,\"ptp_id\":\"PTP-6640\",\"loan_id\":\"LN-300301\",\"promised_date\":\"2026-12-28\",\"amount_inr\":12450,\"partial\":false,\"message\":\"Thank you. I have noted that you will pay 12,450 rupees on Monday, 28 December.\"}"
+  },
+  {
+    "name": "promise same again",
+    "status": 200,
+    "ms": 51,
+    "body": "{\"recorded\":true,\"ptp_id\":\"PTP-6640\",\"loan_id\":\"LN-300301\",\"promised_date\":\"2026-12-28\",\"amount_inr\":12450,\"partial\":false,\"message\":\"Thank you. I have noted that you will pay 12,450 rupees on Monday, 28 December.\"}"
+  },
+  {
+    "name": "promise changed date",
+    "status": 200,
+    "ms": 50,
+    "body": "{\"recorded\":true,\"ptp_id\":\"PTP-6183\",\"loan_id\":\"LN-300301\",\"promised_date\":\"2026-12-30\",\"amount_inr\":12450,\"partial\":false,\"message\":\"Thank you. I have noted that you will pay 12,450 rupees on Wednesday, 30 December.\"}"
+  },
+  {
+    "name": "promise amount with comma",
+    "status": 200,
+    "ms": 59,
+    "body": "{\"recorded\":true,\"ptp_id\":\"PTP-6640\",\"loan_id\":\"LN-300301\",\"promised_date\":\"2026-12-28\",\"amount_inr\":12450,\"partial\":false,\"message\":\"Thank you. I have noted that you will pay 12,450 rupees on Monday, 28 December.\"}"
+  },
+  {
+    "name": "promise amount with symbol",
+    "status": 200,
+    "ms": 48,
+    "body": "{\"recorded\":true,\"ptp_id\":\"PTP-6640\",\"loan_id\":\"LN-300301\",\"promised_date\":\"2026-12-28\",\"amount_inr\":12450,\"partial\":false,\"message\":\"Thank you. I have noted that you will pay 12,450 rupees on Monday, 28 December.\"}"
+  },
+  {
+    "name": "promise zero",
+    "status": 422,
+    "ms": 55,
+    "body": "{\"error\":\"BAD_REQUEST\",\"message\":\"The field 'amount' is not an amount in rupees, for example 12450.\",\"field\":\"amount\"}"
+  },
+  {
+    "name": "promise negative",
+    "status": 200,
+    "ms": 61,
+    "body": "{\"recorded\":true,\"ptp_id\":\"PTP-6845\",\"loan_id\":\"LN-300301\",\"promised_date\":\"2026-12-28\",\"amount_inr\":500,\"partial\":true,\"message\":\"Thank you. I have noted that you will pay 500 rupees on Monday, 28 December.\"}"
+  },
+  {
+    "name": "promise one rupee",
+    "status": 200,
+    "ms": 54,
+    "body": "{\"recorded\":true,\"ptp_id\":\"PTP-6105\",\"loan_id\":\"LN-300301\",\"promised_date\":\"2026-12-28\",\"amount_inr\":1,\"partial\":true,\"message\":\"Thank you. I have noted that you will pay 1 rupees on Monday, 28 December.\"}"
+  },
+  {
+    "name": "promise words date",
+    "status": 422,
+    "ms": 53,
+    "body": "{\"error\":\"BAD_REQUEST\",\"message\":\"The field 'promised_date' is not a date in YYYY-MM-DD format, for example 2026-12-17.\",\"field\":\"promised_date\"}"
+  },
+  {
+    "name": "promise 4 Jan",
+    "status": 200,
+    "ms": 49,
+    "body": "{\"recorded\":true,\"ptp_id\":\"PTP-6533\",\"loan_id\":\"LN-300301\",\"promised_date\":\"2027-01-04\",\"amount_inr\":12450,\"partial\":false,\"message\":\"Thank you. I have noted that you will pay 12,450 rupees on Monday, 4 January.\"}"
+  },
+  {
+    "name": "promise 5 Jan",
+    "status": 409,
+    "ms": 53,
+    "body": "{\"error\":\"PTP_DATE_TOO_FAR\",\"message\":\"I can only note a payment date up to Monday, 4 January. Could you pay by then?\",\"latest_date\":\"2027-01-04\"}"
+  },
+  {
+    "name": "promise 1 Jan wrong year",
+    "status": 422,
+    "ms": 50,
+    "body": "{\"error\":\"BAD_REQUEST\",\"message\":\"The field 'promised_date' is in the past (sandbox today is 2026-12-23).\",\"field\":\"promised_date\"}"
+  },
+  {
+    "name": "promise digits-only loan",
+    "status": 200,
+    "ms": 50,
+    "body": "{\"recorded\":true,\"ptp_id\":\"PTP-6640\",\"loan_id\":\"LN-300301\",\"promised_date\":\"2026-12-28\",\"amount_inr\":12450,\"partial\":false,\"message\":\"Thank you. I have noted that you will pay 12,450 rupees on Monday, 28 December.\"}"
+  },
+  {
+    "name": "link full",
+    "status": 200,
+    "ms": 54,
+    "body": "{\"created\":true,\"link_id\":\"PL-9318\",\"url\":\"https://api-production-ace1b4c4.up.railway.app/pay/PL-9318\",\"loan_id\":\"LN-300301\",\"amount_inr\":12450,\"expires_on\":\"2026-12-31\",\"message\":\"I have created a payment link for 12,450 rupees. It is valid till Thursday, 31 December.\"}"
+  },
+  {
+    "name": "link again",
+    "status": 200,
+    "ms": 49,
+    "body": "{\"created\":true,\"link_id\":\"PL-9318\",\"url\":\"https://api-production-ace1b4c4.up.railway.app/pay/PL-9318\",\"loan_id\":\"LN-300301\",\"amount_inr\":12450,\"expires_on\":\"2026-12-31\",\"message\":\"I have created a payment link for 12,450 rupees. It is valid till Thursday, 31 December.\"}"
+  },
+  {
+    "name": "link part",
+    "status": 200,
+    "ms": 55,
+    "body": "{\"created\":true,\"link_id\":\"PL-9560\",\"url\":\"https://api-production-ace1b4c4.up.railway.app/pay/PL-9560\",\"loan_id\":\"LN-300301\",\"amount_inr\":5000,\"expires_on\":\"2026-12-31\",\"message\":\"I have created a payment link for 5,000 rupees. It is valid till Thursday, 31 December.\"}"
+  },
+  {
+    "name": "link above EMI",
+    "status": 200,
+    "ms": 49,
+    "body": "{\"created\":true,\"link_id\":\"PL-8809\",\"url\":\"https://api-production-ace1b4c4.up.railway.app/pay/PL-8809\",\"loan_id\":\"LN-300301\",\"amount_inr\":20000,\"expires_on\":\"2026-12-31\",\"message\":\"I have created a payment link for 20,000 rupees. It is valid till Thursday, 31 December.\"}"
+  },
+  {
+    "name": "link zero",
+    "status": 422,
+    "ms": 50,
+    "body": "{\"error\":\"BAD_REQUEST\",\"message\":\"The field 'amount' is not an amount in rupees, for example 12450.\",\"field\":\"amount\"}"
+  },
+  {
+    "name": "link paid loan",
+    "status": 409,
+    "ms": 52,
+    "body": "{\"error\":\"LOAN_NOT_DUE\",\"message\":\"This EMI was already paid on Sunday, 20 December. Nothing is due.\"}"
+  }
+]
