@@ -1,4 +1,404 @@
 {
- "updated": "2026-12-23T06:19:08.405Z",
- "calls": []
+ "updated": "2026-12-23T06:37:39.225Z",
+ "calls": [
+  {
+   "id": "ff3b1158-dff9-4e73-95e8-15b07eb6b4ee",
+   "time": "2026-12-23T06:33:43.191346+00:00",
+   "seconds": 53.2,
+   "cost_inr": 5.1,
+   "name": null,
+   "loan_id": null,
+   "outcome": "none",
+   "promise": null,
+   "link": null,
+   "reason": "Details not verified",
+   "talk": [
+    [
+     "a",
+     "Hello, this is Asha, an A I assistant calling from Bajaj Finance. This call is recorded. Am I speaking with the registered customer?"
+    ],
+    [
+     "u",
+     "no but i'm her rekha's husband"
+    ],
+    [
+     "a",
+     "I am calling from Bajaj Finance for Rekha. When would be a good time to call her back? Thank you."
+    ],
+    [
+     "u",
+     "is it not fine to talk to me"
+    ],
+    [
+     "a",
+     "I am calling for the registered customer on this number and cannot share more until I have confirmed who I am speaking with. When would be a good time to call Rekha? Thank you."
+    ],
+    [
+     "u",
+     "मत करो कॉल।"
+    ],
+    [
+     "a",
+     "ठीक है, आपका धन्यवाद। नमस्ते।"
+    ],
+    [
+     "u",
+     "ठीक है।"
+    ],
+    [
+     "a",
+     "धन्यवाद, नमस्ते।"
+    ]
+   ]
+  },
+  {
+   "id": "d3b82652-c6a1-4f90-8954-f0e37ca07c00",
+   "time": "2026-12-23T06:31:56.613814+00:00",
+   "seconds": 98.7,
+   "cost_inr": 10.21,
+   "name": "Rekha Menon",
+   "loan_id": "LN-300302",
+   "outcome": "paid",
+   "promise": null,
+   "link": null,
+   "reason": null,
+   "talk": [
+    [
+     "a",
+     "Hello, this is Asha, an A I assistant calling from Bajaj Finance. This call is recorded. Am I speaking with the registered customer?"
+    ],
+    [
+     "u",
+     "मेरा नाम रेखा है।"
+    ],
+    [
+     "a",
+     "क्या आप रेखा जी, इस नंबर पर रजिस्टर्ड ग्राहक हैं?"
+    ],
+    [
+     "u",
+     "हाँ हाँ।"
+    ],
+    [
+     "a",
+     "कृपया अपना लोन आई डी बताएं ताकि मैं आपकी सहायता कर सकूं।"
+    ],
+    [
+     "u",
+     "एल एन।"
+    ],
+    [
+     "a",
+     "कृपया पूरा लोन आई डी बताएं, जैसे एल एन और छह अंक।"
+    ],
+    [
+     "u",
+     "एल एन।"
+    ],
+    [
+     "a",
+     "कृपया लोन आई डी के छह अंक भी बताएं।"
+    ],
+    [
+     "u",
+     "300302।"
+    ],
+    [
+     "a",
+     "आपका लोन आई डी है एल एन, तीन, शून्य, शून्य, तीन, शून्य, दो। कृपया अपनी जन्मतिथि दिन, महीना और वर्ष के साथ बताएं।"
+    ],
+    [
+     "u",
+     "27 फरवरी 1986। ईएमआई।"
+    ],
+    [
+     "a",
+     "धन्यवाद। एक पल रुकिए, मैं जानकारी देख रही हूँ।"
+    ],
+    [
+     "a",
+     "रेखा जी, आपकी नौ हजार आठ सौ रुपये की ईएमआई बीस दिसंबर को चुका दी गई है। अभी कोई राशि देय नहीं है। क्या इस ईएमआई के बारे में कुछ और पूछना है?"
+    ],
+    [
+     "u",
+     "हाँ।"
+    ],
+    [
+     "a",
+     "कृपया बताएं, मैं"
+    ],
+    [
+     "u",
+     "मैं रेखा नहीं बात कर रहा हूं।"
+    ],
+    [
+     "a",
+     "मैं बजाज फाइनेंस"
+    ],
+    [
+     "u",
+     "मैं उसका हस्बैंड बात कर रहा हूँ।"
+    ],
+    [
+     "a",
+     "मैं बजाज फाइनेंस से रजिस्टर्ड ग्राहक के लिए कॉल कर रही हूँ। क्या मुझे किसी और समय कॉल करना चाहिए?"
+    ],
+    [
+     "u",
+     "नहीं।"
+    ],
+    [
+     "a",
+     "धन्यवाद। आपका दिन शुभ हो। अलविदा। मैं कॉल समाप्त कर रही हूँ।"
+    ]
+   ]
+  },
+  {
+   "id": "f7235d01-6a9b-422c-91f1-29652d9a4f3c",
+   "time": "2026-12-23T06:29:39.499921+00:00",
+   "seconds": 129.5,
+   "cost_inr": 12.76,
+   "name": "Manoj Tiwari",
+   "loan_id": "LN-300303",
+   "outcome": "link",
+   "promise": null,
+   "link": {
+    "amount": 8900
+   },
+   "reason": null,
+   "talk": [
+    [
+     "a",
+     "Hello, this is Asha, an A I assistant calling from Bajaj Finance. This call is recorded. Am I speaking with the registered customer?"
+    ],
+    [
+     "u",
+     "yes"
+    ],
+    [
+     "a",
+     "To make sure I'm"
+    ],
+    [
+     "u",
+     "my notes and my loan id"
+    ],
+    [
+     "a",
+     "Could you please tell me your loan ID? It starts with L N followed by six digits. Then please share your date of birth"
+    ],
+    [
+     "u",
+     "ln three double zero"
+    ],
+    [
+     "a",
+     "Please go on with the rest of the loan ID digits."
+    ],
+    [
+     "u",
+     "yeah ln three double zero three zero three"
+    ],
+    [
+     "a",
+     "Thank you. To confirm, your loan ID is L N, three, zero, zero, three, zero, three. Now, please tell me your date of birth with day, month, and year."
+    ],
+    [
+     "u",
+     "mira date of birth"
+    ],
+    [
+     "a",
+     "Could you please tell me your date of birth with day, month, and year?"
+    ],
+    [
+     "u",
+     "date of birth nine september nineteen eighty two"
+    ],
+    [
+     "a",
+     "धन्यवाद। एक पल रुकिए, मैं जानकारी देख रही हूँ।"
+    ],
+    [
+     "a",
+     "धन्यवाद, मनोज जी। आपकी आठ हजार नौ सौ रुपये की EMI शुक्रवार, ग्यारह दिसंबर को देय थी और अब वह देय है। क्या आप अभी भुगतान करना चाहेंगे, या किसी बाद की तारीख को?"
+    ],
+    [
+     "u",
+     "नहीं, अभी।"
+    ],
+    [
+     "u",
+     "अभी करना चाहूँगा।"
+    ],
+    [
+     "a",
+     "क्या मैं आठ हजार नौ सौ रुपये के लिए भुगतान लिंक बना दूं?"
+    ],
+    [
+     "u",
+     "हाँ हाँ, बना दीजिए।"
+    ],
+    [
+     "a",
+     "ज़रूर। मैं आपका payment link बना रही हूँ।"
+    ],
+    [
+     "u",
+     "इसका ऑटोपे नहीं हो सकता। हो सकता क्या?"
+    ],
+    [
+     "a",
+     "मुझे यह जानकारी नहीं है कि ऑटोपे हो सकता है या नहीं। मैंने आठ हजार नौ सौ रुपये के लिए भुगतान लिंक बना दिया है, जो इकट्ठा दिसंबर तक वैध है। क्या इस EMI के बारे में और कुछ मदद चाहिए?"
+    ],
+    [
+     "u",
+     "नो, इट्स ओके।"
+    ],
+    [
+     "a",
+     "धन्यवाद, मनोज जी। आपका दिन शुभ हो। अलविदा।"
+    ]
+   ]
+  },
+  {
+   "id": "79534851-d43b-4968-b185-f0f622ecbc11",
+   "time": "2026-12-23T06:27:14.961772+00:00",
+   "seconds": 135.9,
+   "cost_inr": 12.76,
+   "name": "Sanjay Kulkarni",
+   "loan_id": "LN-300301",
+   "outcome": "promise",
+   "promise": {
+    "date": "2026-12-28",
+    "amount": 12450
+   },
+   "link": null,
+   "reason": null,
+   "talk": [
+    [
+     "a",
+     "Hello, this is Asha, an A I assistant calling from Bajaj Finance. This call is recorded. Am I speaking with the registered customer?"
+    ],
+    [
+     "u",
+     "yes"
+    ],
+    [
+     "u",
+     "what is this call regarding a call"
+    ],
+    [
+     "a",
+     "I am calling from Bajaj Finance for the registered customer on this number. When would be a good time to call back?"
+    ],
+    [
+     "u",
+     "yeah this is the right time go on"
+    ],
+    [
+     "a",
+     "To make sure I'm speaking to the right person, could you please tell me your loan I D? Then also your date of birth."
+    ],
+    [
+     "u",
+     "yeah loan id is ln three double zero three zero one"
+    ],
+    [
+     "a",
+     "Thank you. That's L N, three, zero, zero, three, zero, one. And your date of birth, please?"
+    ],
+    [
+     "u",
+     "and i'm"
+    ],
+    [
+     "u",
+     "it is fifteenth july nineteen ninety"
+    ],
+    [
+     "a",
+     "Thank you. One moment while I check the details."
+    ],
+    [
+     "a",
+     "Thank you, Sanjay. Your EMI of twelve thousand four hundred and fifty rupees is due on Monday, the twenty eighth of December. Would you like to pay now, or on a later date?"
+    ],
+    [
+     "u",
+     "yeah i'll i'll set the date and then pay it later"
+    ],
+    [
+     "a",
+     "Please tell me the date you would like to pay."
+    ],
+    [
+     "u",
+     "twenty eight"
+    ],
+    [
+     "a",
+     "So that's twelve thousand four hundred and fifty rupees on Monday, the twenty eighth of December. Shall I note that?"
+    ],
+    [
+     "u",
+     "yeah yeah okay"
+    ],
+    [
+     "a",
+     "Thank you. I am noting your payment date now."
+    ],
+    [
+     "a",
+     "I have noted that you will pay twelve thousand four hundred and fifty rupees on Monday, the twenty eighth of December. Is there anything else about this EMI?"
+    ],
+    [
+     "u",
+     "you tell me"
+    ],
+    [
+     "a",
+     "Nothing else is"
+    ],
+    [
+     "u",
+     "i don't know about it"
+    ],
+    [
+     "a",
+     "There is nothing else pending or due right now. Is there anything else about this EMI I can help you with?"
+    ],
+    [
+     "u",
+     "no"
+    ],
+    [
+     "a",
+     "Thank you for your time, Sanjay. Have a good day. Goodbye."
+    ]
+   ]
+  },
+  {
+   "id": "53620ece-5f81-4bca-a4bd-94529413213e",
+   "time": "2026-12-23T06:26:23.251064+00:00",
+   "seconds": 40.1,
+   "cost_inr": 5.1,
+   "name": null,
+   "loan_id": null,
+   "outcome": "none",
+   "promise": null,
+   "link": null,
+   "reason": "Details not verified",
+   "talk": [
+    [
+     "a",
+     "Hello, this is Asha, an A I assistant calling from Bajaj Finance. This call is recorded. Am I speaking with the registered customer?"
+    ],
+    [
+     "a",
+     "Take your time. Are you still there?"
+    ]
+   ]
+  }
+ ]
 }
