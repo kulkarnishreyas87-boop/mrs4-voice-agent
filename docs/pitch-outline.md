@@ -1,14 +1,15 @@
-# Pitch deck outline (6 slides)
-1. The problem: one caller, one costly moment, and what it costs the client today.
-2. The agent: the call in five steps, with the live link.
-3. How it works: architecture diagram, and why each part was chosen.
-4. Proof: pass rate, latency per hop, one failure and its fix.
-5. The money: cost per resolved call against a human. Mark every assumption.
-6. Safety and pilot: what the agent will never do, when a human takes over, a six-week pilot with a go or no-go rule.
+# Pitch deck: 10 slides, 12 at most
+Audience: the head of customer support. Put a source next to every number, or mark it "estimate".
 
-# Answers to prepare
-- Why this stack? What changes at 10,000 calls a day?
-- What happens when the language model or speech-to-text provider goes down?
-- How do you stop it inventing an answer?
-- What did you try that did not work?
-- Who is the buyer, and what do they save?
+1. Title: company, use case, name and section
+2. The problem: who calls, why, how many, cost today
+3. Why voice AI, why now: what the agent does in place of a human
+4. Live demo: web-call link and a 60-second recording
+5. Call flow: happy path and 3 edge cases, one diagram
+6. Under the hood: STT, LLM, TTS, tools, API, handoff
+7. Proof: 10 or more test calls with pass or fail, latency median and worst
+8. Business case: cost per call against a human, monthly saving, payback
+9. Risks and guardrails: top 3 risks and how the agent prevents each
+10. Pilot and ask: 4-week pilot, the metric, go or no-go rule, the ask
+
+Research still needed: active loan customers, reminder calls per month, cost of one human call.

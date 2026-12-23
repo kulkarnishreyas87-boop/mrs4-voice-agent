@@ -1,6 +1,8 @@
-# Voice agent for [COMPANY] (MRS #4)
+# Voice agent for Bajaj Finance EMI reminders
 
-[One sentence: who calls, what the agent gets done, and when a human takes over.]
+The agent calls a borrower, verifies them, says what is due, and records a payment date or creates a payment link. It hands over to a human for a dispute, hardship or a request for a person.
+
+Student case study on a mock API with mock data. Not affiliated with Bajaj Finance.
 
 - **Bolna agent ID:** [fill]
 - **Talk to it:** [call link]
@@ -15,8 +17,7 @@ flowchart LR
   S --> L[Language model<br/>prompt and rules]
   L --> T[Text to speech]
   T --> B
-  L -- custom functions --> A[Mesa Sandbox API<br/>verify, look up, write]
-  A --> N[Telegram message]
+  L -- custom functions --> A[Mesa Sandbox API<br/>verify loan, record promise,<br/>create payment link]
   L -- transfer rule --> H[Human agent]
 ```
 
@@ -24,8 +25,8 @@ flowchart LR
 
 | Path | What it holds |
 | - | - |
-| `docs/prompt-[domain].md` | Welcome message and prompt, as pasted in Bolna |
-| `docs/tools/[domain]/` | Tool JSON, with a placeholder key |
+| `docs/prompt.md` | Welcome message, prompt and transfer rule, as pasted in Bolna |
+| `docs/tools/bajaj/` | Tool JSON, with a placeholder key |
 | `specs/` | Short source for each tool |
 | `evals/` | API checks and call scenarios |
 | `results/` | Test and latency results |
@@ -35,14 +36,14 @@ flowchart LR
 
 1. Install Node 20 or later. There are no packages to install.
 2. Copy `.env.example` to `.env` and fill in the keys.
-3. Run `node scripts/api-test.mjs [domain]` to check the API.
-4. Run `node scripts/build-tools.mjs [domain]` and paste each file from `build/[domain]/` into Bolna: Tools, Write manually.
-5. Paste the text from `docs/prompt-[domain].md` into the Agent tab, then save.
+3. Run `node scripts/api-test.mjs bajaj` to check the API.
+4. Run `node scripts/build-tools.mjs bajaj` and paste each file from `build/bajaj/` into Bolna: Tools, Write manually.
+5. Paste the text from `docs/prompt.md` into the Agent tab, then save.
 
 ## Test log
 
-[Pass rate, then the table from evals/[domain]-calls.csv, including failures.]
+[Pass rate, then the table from evals/calls.csv, including failures.]
 
 ## Known limits
 
-[Name them plainly.]
+See `docs/one-pager.md`.

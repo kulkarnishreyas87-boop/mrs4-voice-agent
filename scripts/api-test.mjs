@@ -13,8 +13,9 @@ for (const c of cases) {
   else { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(c.params || {}); }
   const t = performance.now(); let status = 0, text = "";
   try { const r = await fetch(url, opt); status = r.status; text = await r.text(); } catch (e) { text = String(e); }
+  const flat = text.replace(/":\s+/g, "\":");
   const ms = Math.round(performance.now() - t);
-  const ok = status === c.status && (c.contains || []).every((s) => text.includes(s));
+  const ok = status === c.status && (c.contains || []).every((s) => flat.includes(s)) && (c.absent || []).every((s) => !flat.includes(s));
   pass += ok; rows.push({ case: c.name, status, ms, result: ok ? "PASS" : "FAIL" });
   if (!ok) console.log(`FAIL ${c.name}\n  expected ${c.status} containing ${JSON.stringify(c.contains || [])}\n  got ${status} ${text.slice(0, 400)}`);
 }

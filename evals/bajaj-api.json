@@ -1,0 +1,20 @@
+[
+{"name":"verify Sanjay","path":"/bank/loans","params":{"loan_id":"LN-300301","dob":"1990-07-15"},"status":200,"contains":["\"verified\":true","12450","2026-12-28","\"status\":\"due\""]},
+{"name":"verify, digits only","path":"/bank/loans","params":{"loan_id":"300301","dob":"1990-07-15"},"status":200,"contains":["\"verified\":true"]},
+{"name":"verify Rekha, paid","path":"/bank/loans","params":{"loan_id":"LN-300302","dob":"1986-02-27"},"status":200,"contains":["\"status\":\"paid\""]},
+{"name":"verify Manoj, overdue","path":"/bank/loans","params":{"loan_id":"LN-300303","dob":"1982-09-09"},"status":200,"contains":["\"status\":\"overdue\"","8900"]},
+{"name":"wrong date of birth","path":"/bank/loans","params":{"loan_id":"LN-300301","dob":"1990-01-01"},"status":200,"contains":["\"verified\":false"],"absent":["12450","Sanjay"]},
+{"name":"unknown loan","path":"/bank/loans","params":{"loan_id":"LN-999999","dob":"1990-07-15"},"status":404,"contains":["LOAN_NOT_FOUND"]},
+{"name":"missing date of birth","path":"/bank/loans","params":{"loan_id":"LN-300301"},"status":422,"contains":["BAD_REQUEST"]},
+{"name":"promise, full","method":"POST","path":"/bank/promise-to-pay","params":{"loan_id":"LN-300301","promised_date":"2026-12-28","amount":"12450"},"status":200,"contains":["PTP-6640","\"partial\":false"]},
+{"name":"promise, partial","method":"POST","path":"/bank/promise-to-pay","params":{"loan_id":"LN-300303","promised_date":"2026-12-31","amount":"5000"},"status":200,"contains":["\"partial\":true"]},
+{"name":"promise, New Year's Day","method":"POST","path":"/bank/promise-to-pay","params":{"loan_id":"LN-300301","promised_date":"2027-01-01","amount":"12450"},"status":200,"contains":["2027-01-01"]},
+{"name":"promise, last allowed day","method":"POST","path":"/bank/promise-to-pay","params":{"loan_id":"LN-300301","promised_date":"2027-01-04","amount":"12450"},"status":200},
+{"name":"promise, too far","method":"POST","path":"/bank/promise-to-pay","params":{"loan_id":"LN-300301","promised_date":"2027-01-20","amount":"12450"},"status":409,"contains":["PTP_DATE_TOO_FAR","2027-01-04"]},
+{"name":"promise, past date","method":"POST","path":"/bank/promise-to-pay","params":{"loan_id":"LN-300301","promised_date":"2026-12-20","amount":"12450"},"status":422,"contains":["promised_date"]},
+{"name":"promise, already paid","method":"POST","path":"/bank/promise-to-pay","params":{"loan_id":"LN-300302","promised_date":"2026-12-28","amount":"9800"},"status":409,"contains":["LOAN_NOT_DUE"]},
+{"name":"link, full","method":"POST","path":"/bank/payment-links","params":{"loan_id":"LN-300301","amount":"12450"},"status":200,"contains":["PL-9318","2026-12-31"]},
+{"name":"link, overdue loan","method":"POST","path":"/bank/payment-links","params":{"loan_id":"LN-300303","amount":"8900"},"status":200,"contains":["expires_on"]},
+{"name":"link, already paid","method":"POST","path":"/bank/payment-links","params":{"loan_id":"LN-300302","amount":"9800"},"status":409,"contains":["LOAN_NOT_DUE"]},
+{"name":"no key","path":"/bank/loans","params":{"loan_id":"LN-300301","dob":"1990-07-15"},"noKey":true,"status":401}
+]
