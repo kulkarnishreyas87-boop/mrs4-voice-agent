@@ -7,7 +7,7 @@ Student case study on a mock API with mock data. Not affiliated with Bajaj Finan
 - **Bolna agent ID:** 9c40392f-9311-49d4-bff2-3ad020024161
 - **Talk to it:** https://asha-emi-desk.vercel.app/call
 - **Call dashboard:** https://asha-emi-desk.vercel.app
-- **Pitch deck:** https://docs.google.com/presentation/d/15rt0ehRMEMXAXYW8ex52B900WptL1me38XKY2-hjKL8/edit?usp=sharing
+- **Pitch deck:** https://docs.google.com/presentation/d/1nNwMOcxZMd5uydlMH7kZk8PMdtBjCiKI-fB8KFHN3MY/edit?usp=sharing
 
 ## Architecture
 
