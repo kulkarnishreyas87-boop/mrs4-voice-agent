@@ -79,5 +79,5 @@ A borrower who can pay leaves the call with a date or a link. A borrower who can
 | - | - |
 | Loan API, prompt, tools, 25 test cases | Ready |
 | Bolna key in `.env` | **Missing** |
-| Phone for transfers | **Missing** |
+| Transfer | Ready: the agent says why it is transferring, then the call ends. No one is connected in this build |
 | Bolna credits | **Waiting for Mesa** |

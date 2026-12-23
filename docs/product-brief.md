@@ -12,7 +12,7 @@ Method: ECC `product-lens`, modes 1 (diagnostic) and 4 (prioritisation). 23 Dece
    - In trouble or disputing: needs a person. Never automate.
 3. **Why now?** RBI's new recovery conduct rules start on 1 January 2027.
 4. **Ten-star version:** calls at the hour each borrower usually answers, in their language, already knowing what they said last time.
-5. **Smallest proof:** English and Hindi, three tools, one transfer, no action before a clear yes.
+5. **Smallest proof:** English and Hindi, three tools, a spoken transfer, no action before a clear yes.
 6. **Not building:** negotiation, discounts, penalties, hard collections, a dashboard.
 7. **How do we know it works?** Cost per result. A result is a recorded date or a payment link.
 

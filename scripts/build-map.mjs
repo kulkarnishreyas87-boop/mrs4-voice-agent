@@ -16,7 +16,7 @@ const system = [
   ["Bolna", "(Voice and phone)", { Input: ["v1", "<b>Speech to text.</b> Deepgram for English, Sarvam for Hindi. Each backs up the other."], Output: ["v2", "<b>Text to speech.</b> One Sarvam voice, Priya, in both languages. ElevenLabs is the backup."] }],
   ["GPT-4.1 mini", "(Decision layer)", { Context: ["g0", "<b>The prompt:</b> case rules, call steps and today’s date."], AI: ["g1", "<b>Each turn:</b> works out what was said, asks one question, and picks a tool or a transfer. It uses only what the tools return."] }],
   ["Loan API", "(Mesa sandbox)", { Context: ["a0", "Loan record: name, EMI, due date and status."], Processing: ["a1", "<b>verify_loan.</b> Loan details come back only if the loan ID and date of birth match. The result returns to the model."], Output: ["a2", "<b>record_promise_to_pay</b> or <b>send_payment_link</b>, only after a clear yes. It refuses paid loans and dates after 4 January."] }],
-  ["Colleague", "(Human)", { Output: ["h1", "<b>Transfer Call.</b> Takes hardship, disputes, anger, and anyone who asks for a person."] }],
+  ["Colleague", "(Human)", { Output: ["h1", "<b>Transfer.</b> The agent says why it is transferring, then the call ends. Joining a real person comes with the pilot."] }],
   ["Call History", "(Bolna)", { Output: ["r1", "Every call, transferred or not: transcript, tool calls, delay and cost."] }],
   ["Head of support", "(Human)", { Output: ["m1", "Reviews calls, owns the script, and decides go or no-go on cost per result."] }],
 ];
@@ -30,7 +30,7 @@ const routes = [
   R("p", "Already paid", "(End)", ["The EMI is already paid (Rekha).", "Loan ID and date of birth.", "Rule 6: ask for nothing.", "<b>verify_loan</b> returns paid.", "Checks the details before saying anything.", "Thanks her. No promise and no link."]),
   R("l", "Pay later", "(Promise)", ["“I’ll pay on the 28th.”", "Date and amount.", "23 December to 4 January. Not above the EMI.", "<b>record_promise_to_pay</b>, after the read-back.", "Turns words into a date, reads it back, waits for a clear yes.", "Confirms the noted date."]),
   R("k", "Pay now", "(Link)", ["“Send me a link.”", "The amount, confirmed.", "Link valid till 31 December.", "<b>send_payment_link</b>, after a clear yes.", "Checks the yes is clear.", "Says the amount and expiry. Never reads the link or claims it was sent."]),
-  R("h", "Hardship or dispute", "(Human)", ["“I lost my job”, “I never took this loan”, or “let me talk to a person”.", "Nothing more.", "Rule 8: no pressure.", "<b>Transfer Call.</b>", "Hears it, and says one caring sentence.", "A person takes over. No payment date asked for."]),
+  R("h", "Hardship or dispute", "(Human)", ["“I lost my job”, “I never took this loan”, or “let me talk to a person”.", "Nothing more.", "Rule 8: no pressure.", "No tool. The call ends by itself.", "Shows care, says it is transferring, and says why.", "The borrower knows a colleague is next. No payment date asked for."]),
   R("t", "Tool fails", "(Human)", ["A tool is called on any route.", "Details already given.", "Rule 4: never invent data.", "The API gives an error or no reply.", "Waits for the result. Never guesses it.", "Says the system isn’t responding and offers a person."]),
 ];
 const e2 = routes.flatMap(([, , b]) => { const ids = COLS2.map((c) => b[c][0]); return ids.slice(1).map((x, i) => [ids[i], x, "e"]); });

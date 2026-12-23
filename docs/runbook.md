@@ -18,13 +18,13 @@
 | Extractions | Fields | ptp_date, ptp_amount, call_outcome, transfer_reason |
 
 ## Create the agent
-Fill BOLNA_API_KEY and HUMAN_PHONE in `.env`, then run `node scripts/create-agent.mjs --create`.
-It sets the prompt, 3 tools, transfer, both languages and the backup providers.
+Fill BOLNA_API_KEY in `.env`, then run `node scripts/create-agent.mjs --create`.
+It sets the prompt, 3 tools, both languages and the backup providers.
 Bolna documents only the transfer tool for its API, so open the Tools tab after creating and check all 3 loan tools. If one is missing, paste it from `build/bajaj/`.
 
 ## Known traps
 - Save the agent before each test.
-- Transfer Call needs a real phone call. A web call cannot prove it.
+- Transfer is spoken: the agent says why, then the call must end by itself. Check that it does not hang up mid-sentence or wait for a reply.
 - Provider fallbacks are set through Bolna's API only. The dashboard does not show them.
 - If a tool error gets no useful reply, add the header `X-Mesa-Soft-Errors: 1` to the tool.
 - Bolna's web widget only runs on the domains listed on its key.

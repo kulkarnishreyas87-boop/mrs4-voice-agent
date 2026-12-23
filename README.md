@@ -18,7 +18,7 @@ flowchart LR
   L --> T[Text to speech]
   T --> B
   L -- custom functions --> A[Mesa Sandbox API<br/>verify loan, record promise,<br/>create payment link]
-  L -- transfer rule --> H[Human agent]
+  L -- transfer rule --> H[Says why, then call ends]
 ```
 
 ## What is in this repo

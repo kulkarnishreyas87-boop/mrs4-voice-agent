@@ -1,10 +1,10 @@
 // Builds the full Bolna agent from docs/prompt.md and specs/bajaj.json.
 //   node scripts/create-agent.mjs                 write build/agent.json only (no network)
 //   node scripts/create-agent.mjs --create        create the agent, needs BOLNA_API_KEY in .env
-// Optional in .env: HUMAN_PHONE=+91XXXXXXXXXX adds Transfer Call.
+// Transfer to a human is spoken: the agent says why it is transferring, then the hangup prompt ends the call.
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, env, need } from "./env.mjs";
+import { ROOT, need } from "./env.mjs";
 
 const md = fs.readFileSync(path.join(ROOT, "docs/prompt.md"), "utf8").replace(/\r/g, "");
 const section = (name) => {
@@ -19,7 +19,6 @@ const after = (text, label) => {
 };
 const welcome = section("Welcome message");
 const system = section("System prompt");
-const transferText = section("Transfer Call tool");
 const en = after(welcome, "English:"), hi = after(welcome, "Hindi:");
 
 const dir = path.join(ROOT, "docs/tools/bajaj");
@@ -28,18 +27,6 @@ for (const f of fs.readdirSync(dir).sort()) {
   const { value, ...tool } = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
   tools.push(tool);
   tools_params[tool.name] = { ...value, api_token: `Bearer ${need("MESA_API_KEY")}` };
-}
-if (env.HUMAN_PHONE) {
-  tools.push({
-    name: "transfer_call_human", key: "transfer_call",
-    description: after(transferText, "Description:"),
-    pre_call_message: { en: after(transferText, "Pre-tool message, English:"), hi: after(transferText, "Pre-tool message, Hindi:") },
-    parameters: { type: "object", properties: { call_sid: { type: "string", description: "unique call id" } }, required: ["call_sid"] },
-  });
-  tools_params.transfer_call_human = {
-    method: "POST", url: null, api_token: null,
-    param: JSON.stringify({ call_transfer_number: env.HUMAN_PHONE, call_sid: "%(call_sid)s" }),
-  };
 }
 
 const voice = (language) => ({
@@ -92,7 +79,7 @@ const body = {
 
 fs.mkdirSync(path.join(ROOT, "build"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "build/agent.json"), JSON.stringify(body, null, 2));
-console.log(`build/agent.json written: ${tools.length} tools, prompt ${system.split(/\s+/).length} words, transfer ${env.HUMAN_PHONE ? "on" : "OFF (set HUMAN_PHONE)"}`);
+console.log(`build/agent.json written: ${tools.length} tools, prompt ${system.split(/\s+/).length} words`);
 
 if (process.argv.includes("--create")) {
   const res = await fetch("https://api.bolna.ai/v2/agent", {
