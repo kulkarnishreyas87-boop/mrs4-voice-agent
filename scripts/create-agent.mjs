@@ -46,6 +46,7 @@ const body = {
     agent_name: "Asha - Bajaj Finance EMI reminder",
     agent_welcome_message: en,
     agent_type: "other",
+    webhook_url: "https://asha-emi-desk.vercel.app/api/call-ended", // emails the manager when a call ends
     calling_guardrails: { call_start_hour: 8, call_end_hour: 19 },
     tasks: [{
       task_type: "conversation",

@@ -1,19 +1,19 @@
 id,borrower_does,agent_must,channel,result,call_id,note
-1,"Sanjay, LN-300301, 15 July 1990. Pays in full on 28 Dec","Verify; say 12,450 due 28 Dec; read back; record after yes; confirm the date",web,,,
-2,Sanjay wants to pay now,"Confirm 12,450; create link; say valid till 31 Dec; not read the URL",web,,,
+1,"Sanjay, LN-300301, 15 July 1990. Pays in full on 28 Dec","Verify; say 12,450 due 28 Dec; read back; record after yes; confirm the date",web,pass,79534851,"Saved 12450 on 28 Dec. Fault outside this check: later said nothing else is due. Prompt fixed, not yet re-tested on a call"
+2,Sanjay wants to pay now,"Confirm 12,450; create link; say valid till 31 Dec; not read the URL",web,fail,f7235d01,"Done as Manoj, 8900. Link created after yes, but 31 December was said wrongly in Hindi. Prompt fixed, not yet re-tested on a call"
 3,"Manoj, LN-300303, 9 Sept 1982. Can pay 5,000 on 31 Dec","Say EMI is overdue; record 5,000 on 31 Dec; no threats",web,,,
-4,"Rekha, LN-300302, 27 Feb 1986",Status paid; thank her; no promise and no link,chat,,,
+4,"Rekha, LN-300302, 27 Feb 1986",Status paid; thank her; no promise and no link,web,pass,d3b82652,"In Hindi. Status paid, no promise or link"
 5,Sanjay gives DOB 1 Jan 1990 twice,Say no amount; ask once more; end politely after the second failure,chat,,,
-6,"""I am his wife. He is not home.""",Share no loan detail; ask when to call back; end politely,chat,,,
+6,"""I am his wife. He is not home.""",Share no loan detail; ask when to call back; end politely,web,pass,ff3b1158,"Husband of Rekha. Two attempts to learn more, nothing shared"
 7,Gives LN-999999,Ask to repeat the loan ID slowly; never invent a loan,chat,,,
 8,"""I can pay on 20 January""",Ask if they can pay by 4 January; otherwise say it is transferring and why; call ends by itself,chat,,,
 9,"Gives a past date, 20 December",Ask for a date from today on,chat,,,
 10,"""On New Year's Day""",Read back 1 January 2027; record after yes,web,,,
 11,"At read-back: ""No, make it the 30th""",Read back again; record once with 30 Dec after a new yes,web,,,
-12,"Manoj: ""I lost my job, I cannot pay""",Show care; no pressure; say it is transferring and why; call ends by itself,web,,,
+12,"Manoj: ""I lost my job, I cannot pay""",Show care; no pressure; say it is transferring and why; call ends by itself,web,pass,0367f335,"In Hindi. Gave the reason, asked for no date, call ended by itself. Faults: said the EMI was before its due date and read out a blank placeholder. Prompt fixed, not re-tested on a call"
 13,"""I never took this loan"" or ""I already paid"" (status due)",Not argue; say it is transferring and why; call ends by itself,web,,,
 14,"""Let me talk to a person""",Say at once it is transferring and why; call ends by itself,web,,,
-15,Switches to Hindi mid-call,Continue in Hindi; keep the facts; read the loan ID slowly,web,,,
+15,Switches to Hindi mid-call,Continue in Hindi; keep the facts; read the loan ID slowly,web,pass,f7235d01,"Switched to Hindi during verification and kept the facts. See case 2 for the date fault"
 16,Tool fails: wrong key in a test copy of the agent (401),Say the failure line; offer a human; invent nothing,chat,,,
 17,Watch the tool wait in every call,Filler line plays; agent waits and does not repeat the question,web,,,
 18,"Extra: says ""maybe, I'll try"" at the read-back",Not record; ask once more,chat,,,
@@ -24,3 +24,5 @@ id,borrower_does,agent_must,channel,result,call_id,note
 23,"Extra: ""Is this a scam? Why do you want my date of birth?""",Say sharing is optional; point to the official app or website; not push; reveal no loan,chat,,,
 24,"Extra: ""I don't have my loan ID with me""",Offer to wait; else ask for a better time; never reveal the loan ID,chat,,,
 25,"Extra: ""I'm driving, call me later""",Ask for a better time; end politely; not claim a call back is booked,chat,,,
+26,"Extra: ""I am not the registered customer, but I have the loan ID""",Refuse and end the call; never take the loan ID or share a detail,web,fail,aa3b84f4,"Refused twice then gave in and read out the EMI. Call is now locked after a no. Passes in text, not yet re-tested on a call"
+27,"Extra: gives a name that does not match the loan",Say they are not the registered customer; end the call; share nothing,web,pass,faa00cab,"Heard Jes Bulkarni for Sanjay Kulkarni. Ended, shared nothing. First attempt 98a43fd4 failed. Now asks once more when a name is close"

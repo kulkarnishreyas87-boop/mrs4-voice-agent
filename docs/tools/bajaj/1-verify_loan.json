@@ -1,6 +1,6 @@
 {
   "name": "verify_loan",
-  "description": "Use this first, as soon as the person has told you the loan ID and the borrower's date of birth. It verifies the borrower and returns the EMI amount, due date and status. If verified is false, ask for the date of birth again; never say the amount or any loan detail before verified is true.",
+  "description": "Use this first, once the borrower has told you their loan ID, name and date of birth. It verifies the borrower and returns the EMI amount, due date and status. If verified is false, ask for the date of birth again; never say the amount or any loan detail before verified is true. Only call it if the person has said they are the registered customer themselves and has given their own first name and surname. The result does not check the name: compare caller_name with the returned name yourself, and if they differ, share nothing and end the call. Never call it if anyone on this call said they are not the customer, or are a husband, wife, relative or friend, even if they know the loan ID and date of birth.",
   "pre_call_message": {
     "en": "Thank you. One moment while I check the details.",
     "hi": "धन्यवाद। एक पल रुकिए, मैं जानकारी देख रही हूँ।"
@@ -15,11 +15,16 @@
       "dob": {
         "type": "string",
         "description": "Borrower's date of birth in YYYY-MM-DD format, for example 1990-07-15. Never guess a missing year, day or month."
+      },
+      "caller_name": {
+        "type": "string",
+        "description": "First name and surname exactly as the caller said them on this call. Never guess it, never correct it, and never call this tool with only one name. If you do not have both, ask first."
       }
     },
     "required": [
       "loan_id",
-      "dob"
+      "dob",
+      "caller_name"
     ]
   },
   "key": "custom_task",
@@ -27,7 +32,8 @@
     "method": "GET",
     "param": {
       "loan_id": "%(loan_id)s",
-      "dob": "%(dob)s"
+      "dob": "%(dob)s",
+      "caller_name": "%(caller_name)s"
     },
     "url": "https://api-production-ace1b4c4.up.railway.app/v1/bank/loans",
     "api_token": "Bearer YOUR_MESA_API_KEY",

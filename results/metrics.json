@@ -1,0 +1,37 @@
+{
+  "calls": 10,
+  "ms": {
+    "time_to_first_audio_per_call": {
+      "n": 10,
+      "median": 65,
+      "p95": 71,
+      "worst": 71
+    },
+    "stt_per_turn": {
+      "n": 21,
+      "median": 48,
+      "p95": 145,
+      "worst": 239
+    },
+    "llm_first_token_per_turn": {
+      "n": 77,
+      "median": 439,
+      "p95": 645,
+      "worst": 913
+    },
+    "tts_first_audio_per_turn": {
+      "n": 74,
+      "median": 185,
+      "p95": 226,
+      "worst": 791
+    }
+  },
+  "duration_seconds": {
+    "n": 10,
+    "median": 77,
+    "p95": 136,
+    "worst": 136
+  },
+  "cost_cents_total": 90.75,
+  "cost_cents_per_call": 9.07
+}
