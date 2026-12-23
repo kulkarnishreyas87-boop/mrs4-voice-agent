@@ -1,0 +1,29 @@
+{
+  "name": "send_payment_link",
+  "description": "Use this after a promise is recorded and the caller agrees to get the link.",
+  "pre_call_message": "I am sending your payment link now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "loan_id": {
+        "type": "string",
+        "description": "Loan ID returned by get_loan."
+      }
+    },
+    "required": [
+      "loan_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "loan_id": "%(loan_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/bank/payment-links",
+    "api_token": "Bearer YOUR_MESA_API_KEY",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "rebook_flight",
+  "description": "Use this once, only after you read back flight, date and time and the caller gave a clear yes. Maybe is not a yes.",
+  "pre_call_message": "I am moving you to that flight now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "Verified booking reference."
+      },
+      "flight_id": {
+        "type": "string",
+        "description": "ID of the chosen flight, exactly as returned by get_alternatives."
+      }
+    },
+    "required": [
+      "pnr",
+      "flight_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "pnr": "%(pnr)s",
+      "flight_id": "%(flight_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/rebook",
+    "api_token": "Bearer YOUR_MESA_API_KEY",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

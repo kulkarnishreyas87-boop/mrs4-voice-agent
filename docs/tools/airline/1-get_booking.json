@@ -1,0 +1,33 @@
+{
+  "name": "get_booking",
+  "description": "Use this first, once the caller has confirmed their last name. The PNR is already known from the call data; do not ask for it again.",
+  "pre_call_message": "Thank you. Let me open your booking.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "Six-character booking reference."
+      },
+      "last_name": {
+        "type": "string",
+        "description": "Passenger last name."
+      }
+    },
+    "required": [
+      "pnr",
+      "last_name"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "pnr": "%(pnr)s",
+      "last_name": "%(last_name)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/bookings",
+    "api_token": "Bearer YOUR_MESA_API_KEY",
+    "headers": {}
+  }
+}

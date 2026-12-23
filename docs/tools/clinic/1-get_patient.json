@@ -1,0 +1,27 @@
+{
+  "name": "get_patient",
+  "description": "Use this at the start of the call, after the caller says their mobile number. It finds the patient and their upcoming appointments. Call it before you book or cancel.",
+  "pre_call_message": "Thank you. One moment while I find your record.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "phone": {
+        "type": "string",
+        "description": "The caller's 10-digit mobile number, digits only, for example 9123456780."
+      }
+    },
+    "required": [
+      "phone"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "phone": "%(phone)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/clinic/patients",
+    "api_token": "Bearer YOUR_MESA_API_KEY",
+    "headers": {}
+  }
+}

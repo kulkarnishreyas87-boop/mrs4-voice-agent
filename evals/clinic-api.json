@@ -1,0 +1,14 @@
+[
+{"name":"known patient","path":"/clinic/patients","params":{"phone":"9123456780"},"status":200,"contains":["Rahul Verma","APT-2001"]},
+{"name":"free slots","path":"/clinic/slots","params":{"doctor":"mehta","date":"2026-12-17"},"status":200,"contains":["10:30","12:00","16:30"]},
+{"name":"slots by speciality","path":"/clinic/slots","params":{"doctor":"skin","date":"2026-12-17"},"status":200,"contains":["Vikram"]},
+{"name":"book a free slot","method":"POST","path":"/clinic/appointments","params":{"phone":"9876543210","doctor":"mehta","date":"2026-12-17","time":"10:30"},"status":200,"contains":["APT-3360"]},
+{"name":"slot already taken","method":"POST","path":"/clinic/appointments","params":{"phone":"9876543210","doctor":"mehta","date":"2026-12-18","time":"11:00"},"status":409,"contains":["SLOT_NOT_AVAILABLE"]},
+{"name":"cancel","method":"POST","path":"/clinic/appointments/cancel","params":{"appointment_id":"APT-2001"},"status":200},
+{"name":"unknown phone","path":"/clinic/patients","params":{"phone":"9111111111"},"status":404,"contains":["PATIENT_NOT_FOUND"]},
+{"name":"server error","path":"/clinic/patients","params":{"phone":"9000000500"},"status":500,"contains":["UPSTREAM_ERROR"]},
+{"name":"slow reply","path":"/clinic/patients","params":{"phone":"9000000450"},"status":200},
+{"name":"missing field","path":"/clinic/patients","params":{},"status":422,"contains":["BAD_REQUEST"]},
+{"name":"no key","path":"/clinic/patients","params":{"phone":"9123456780"},"noKey":true,"status":401,"contains":["UNAUTHORIZED"]},
+{"name":"soft errors header","path":"/clinic/patients","params":{"phone":"9111111111"},"headers":{"X-Mesa-Soft-Errors":"1"},"status":200,"contains":["PATIENT_NOT_FOUND"]}
+]

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to the voice agent</title>
+<style>
+body{font:17px/1.55 system-ui,sans-serif;max-width:38rem;margin:0 auto;padding:3rem 1.25rem;color:#1b2430;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 .5rem}li{margin:.35rem 0}
+</style>
+</head>
+<body>
+<h1>Talk to the [COMPANY] agent</h1>
+<p>Press the call button and allow your microphone. Headphones help.</p>
+<h2>Try this</h2>
+<ul><li>[Test caller details from the domain pack]</li><li>[One line to say]</li></ul>
+<!-- public-key is Bolna's widget key (pk_...), made for web pages. Never put the bn- API key here. -->
+<bolna-widget agent-id="YOUR_AGENT_ID" public-key="pk_..." variant="pill"></bolna-widget>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>

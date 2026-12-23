@@ -1,0 +1,4 @@
+.env
+build/
+results/raw/
+node_modules/

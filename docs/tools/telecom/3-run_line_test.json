@@ -1,0 +1,29 @@
+{
+  "name": "run_line_test",
+  "description": "Use this when there is no outage and the plan and data balance are fine.",
+  "pre_call_message": "I am testing your line now. This can take a few seconds.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "phone": {
+        "type": "string",
+        "description": "Verified mobile number."
+      }
+    },
+    "required": [
+      "phone"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "phone": "%(phone)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/line-test",
+    "api_token": "Bearer YOUR_MESA_API_KEY",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

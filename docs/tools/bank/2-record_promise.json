@@ -1,0 +1,35 @@
+{
+  "name": "record_promise",
+  "description": "Use this once, after you repeat the exact payment date and the caller gave a clear yes.",
+  "pre_call_message": "I am noting that date now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "loan_id": {
+        "type": "string",
+        "description": "Loan ID returned by get_loan."
+      },
+      "promise_date": {
+        "type": "string",
+        "description": "Date in YYYY-MM-DD format."
+      }
+    },
+    "required": [
+      "loan_id",
+      "promise_date"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "loan_id": "%(loan_id)s",
+      "promise_date": "%(promise_date)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/bank/promise-to-pay",
+    "api_token": "Bearer YOUR_MESA_API_KEY",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}
